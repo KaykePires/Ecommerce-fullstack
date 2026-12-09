@@ -5,6 +5,7 @@ import com.auth0.jwt.JWT;
 import com.auth0.jwt.algorithms.Algorithm;
 import com.auth0.jwt.exceptions.JWTVerificationException;
 import com.auth0.jwt.interfaces.DecodedJWT;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import java.time.Instant;
@@ -13,7 +14,8 @@ import java.util.Optional;
 @Component // Componente de token
 public class TokenConfig {
 
-    private String secret = "secret"; // Apenas para simulação
+    @Value("${api.security.token.secret}")
+    private String secret;
 
     public String generatedToken(User user){
 
