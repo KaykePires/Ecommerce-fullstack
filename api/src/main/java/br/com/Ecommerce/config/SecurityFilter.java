@@ -1,6 +1,5 @@
 package br.com.Ecommerce.config;
 
-import io.swagger.v3.core.util.StringUtils;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -31,7 +30,7 @@ public class SecurityFilter extends OncePerRequestFilter { //
             Optional<JWTUserData> optUser = tokenConfig.validateToken(token); // Desmonta ele
             if (optUser.isPresent()){ // Se o token estiver presente faz o JWT pegar o user
                 JWTUserData userData = optUser.get();
-                UsernamePasswordAuthenticationToken authentication = new UsernamePasswordAuthenticationToken(userData, null, null);
+                UsernamePasswordAuthenticationToken authentication = new UsernamePasswordAuthenticationToken(userData, null);
                 SecurityContextHolder.getContext().setAuthentication(authentication);
             }
             filterChain.doFilter(request, response);
