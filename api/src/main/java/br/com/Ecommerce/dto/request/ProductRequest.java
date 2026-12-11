@@ -1,15 +1,14 @@
 package br.com.Ecommerce.dto.request;
 
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Positive;
-import jakarta.validation.constraints.Size;
+import jakarta.validation.constraints.*;
 
 import java.math.BigDecimal;
 
 public record ProductRequest(@NotBlank(message = "Nome do produto é obrigatório") @Size(min = 5, max = 100) String name,
+                             @NotBlank(message = "Descrição é obrigatória") @Size(min = 5, max = 120) String description,
+                             @NotBlank(message = "Categoria é obrigatória") @Size(min = 5, max = 100) String category,
                              @NotNull(message = "Valor do produto obrigatório") @Positive BigDecimal value,
-                             @NotNull(message = "Quantidade de produtos é obrigatório") Integer quantity,
-                             @NotBlank(message = "Categoria do produto é obrigatório") @Size(min = 3, max = 70) String category) {
+                             @Size(min= 2, max = 20) String badge)
+                             {
 }
 

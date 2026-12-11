@@ -36,7 +36,7 @@ public class SecurityConfig {
                         .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
                         .requestMatchers(HttpMethod.POST, ("/auth/login")).permitAll() // Tudo que for Post no auth/login vai está permitindo
                         .requestMatchers(HttpMethod.POST, ("/auth/register")).permitAll()
-                        .requestMatchers(HttpMethod.POST, ("/dashboard")).hasRole("ADMIN") // Verificando se o usuário é admin para acessar dashboard
+                        .requestMatchers(HttpMethod.POST, ("/dashboard/produtos")).hasRole("ADMIN") // Verificando se o usuário é admin para acessar dashboard
                         .anyRequest().authenticated()) // Qualquer rota que tiver em meu sistema precisa estár autenticado
                 .addFilterBefore(securityFilter, UsernamePasswordAuthenticationFilter.class) // Toda requisição passara por esse filtro
                 .build();

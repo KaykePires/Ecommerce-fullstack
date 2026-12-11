@@ -1,16 +1,18 @@
 package br.com.Ecommerce.dto.response;
 
 import java.math.BigDecimal;
-import java.time.LocalDate;
+import java.time.Instant;
+import java.util.List;
+
 
 public record ProductResponse(Long id,
                               String name,
-                              BigDecimal value,
-                              Integer quantity,
+                              String description,
                               String category,
-                              LocalDate productDate
-                              ) {
-
-
+                              BigDecimal value,
+                              String badge,
+                              Instant productDate,
+                              List<ProductVariantResponse> variants
+) {
 }
 

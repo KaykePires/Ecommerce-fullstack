@@ -1,0 +1,361 @@
+{
+  "info": {
+    "name": "Crimson Rose — Ecommerce API",
+    "description": "Coleção completa da API Spring Boot do E-commerce Crimson Rose com testes de conta Admin (ROLE_ADMIN) e conta comum (ROLE_USER) em /dashboard/produtos.",
+    "schema": "https://schema.postman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{adminToken}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "description": "URL base da API Spring Boot local"
+    },
+    {
+      "key": "adminToken",
+      "value": "",
+      "description": "JWT da conta ROLE_ADMIN (preenchido automaticamente por Auth -> Login Admin)"
+    },
+    {
+      "key": "userToken",
+      "value": "",
+      "description": "JWT da conta ROLE_USER sem admin (preenchido automaticamente por Auth -> Login User)"
+    },
+    {
+      "key": "productId",
+      "value": "1",
+      "description": "ID padrão usado nas rotas /{id}"
+    }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "description": "Cadastro e login separados para conta Admin e conta comum (ROLE_USER).",
+      "item": [
+        {
+          "name": "1. Register Admin (Promover no Oracle para ROLE_ADMIN)",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Kayke Admin\",\n  \"email\": \"kayke@crimsonrose.com\",\n  \"password\": \"MinhaSenha123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/auth/register",
+            "description": "Cadastra o usuário que será promovido para ROLE_ADMIN no Oracle."
+          }
+        },
+        {
+          "name": "2. Login Admin (Salva {{adminToken}})",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Login Admin retornou 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "if (pm.response.code === 200) {",
+                  "    const data = pm.response.json();",
+                  "    if (data.token) {",
+                  "        pm.collectionVariables.set(\"adminToken\", data.token);",
+                  "    }",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"kayke@crimsonrose.com\",\n  \"password\": \"MinhaSenha123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/auth/login",
+            "description": "Autentica a conta Admin e salva automaticamente o JWT em {{adminToken}}."
+          }
+        },
+        {
+          "name": "3. Register User (Sem Admin — ROLE_USER)",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Cliente Comum\",\n  \"email\": \"cliente@crimsonrose.com\",\n  \"password\": \"Cliente123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/auth/register",
+            "description": "Cadastra uma conta comum com ROLE_USER para testar bloqueio 403 nas rotas de Admin."
+          }
+        },
+        {
+          "name": "4. Login User Sem Admin (Salva {{userToken}})",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Login User retornou 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "if (pm.response.code === 200) {",
+                  "    const data = pm.response.json();",
+                  "    if (data.token) {",
+                  "        pm.collectionVariables.set(\"userToken\", data.token);",
+                  "    }",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"cliente@crimsonrose.com\",\n  \"password\": \"Cliente123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/auth/login",
+            "description": "Autentica a conta comum (ROLE_USER) e salva automaticamente o JWT em {{userToken}}."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Test",
+      "description": "Rota protegida simples para validar autenticação JWT.",
+      "item": [
+        {
+          "name": "Test Protected Route (Com {{adminToken}})",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/test",
+            "description": "Testa /test usando {{adminToken}} (espera 200 OK)."
+          }
+        },
+        {
+          "name": "Test Protected Route (Com {{userToken}})",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{userToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/test",
+            "description": "Testa /test usando {{userToken}} (espera 200 OK pois exige apenas estar autenticado)."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Dashboard — Produtos",
+      "description": "Endpoints CRUD em /dashboard/produtos (incluindo teste de bloqueio 403 para conta sem Admin).",
+      "item": [
+        {
+          "name": "List All Products",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/dashboard/produtos",
+            "description": "Lista todos os produtos com suas variantes."
+          }
+        },
+        {
+          "name": "Find Product by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/dashboard/produtos/{{productId}}",
+            "description": "Busca um produto específico pelo ID."
+          }
+        },
+        {
+          "name": "Create Product (Admin — Espera 201)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Admin conseguiu criar produto (201 Created)\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Mouse Arc Pro\",\n  \"description\": \"49 g · Sensor óptico 26K · USB-C\",\n  \"category\": \"Mouse & Desk\",\n  \"value\": 449.90,\n  \"badge\": \"Novo\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/dashboard/produtos",
+            "description": "Cria um novo produto usando {{adminToken}} (espera 201 Created)."
+          }
+        },
+        {
+          "name": "Create Product (Sem Admin — Espera 403)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Usuário comum foi bloqueado (403 Forbidden)\", function () {",
+                  "    pm.response.to.have.status(403);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{userToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Mouse Arc Pro\",\n  \"description\": \"49 g · Sensor óptico 26K · USB-C\",\n  \"category\": \"Mouse & Desk\",\n  \"value\": 449.90,\n  \"badge\": \"Novo\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/dashboard/produtos",
+            "description": "Tenta criar produto usando {{userToken}} (ROLE_USER). Deve ser barrado pelo SecurityConfig com 403 Forbidden!"
+          }
+        },
+        {
+          "name": "Update Product",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Teclado Pulse 65 Pro\",\n  \"description\": \"CNC alumínio · Óptico 0,2 ms · Hot-swap\",\n  \"category\": \"Teclados & Macro\",\n  \"value\": 699.90,\n  \"badge\": \"Destaque\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/dashboard/produtos/{{productId}}",
+            "description": "Atualiza um produto existente pelo ID."
+          }
+        },
+        {
+          "name": "Delete Product",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/dashboard/produtos/{{productId}}",
+            "description": "Remove um produto pelo ID."
+          }
+        }
+      ]
+    }
+  ]
+}
