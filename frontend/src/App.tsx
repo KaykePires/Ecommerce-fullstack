@@ -6,6 +6,7 @@ import { Login } from "./components/pages/LoginPage";
 import { Register } from "./components/pages/RegisterPage";
 import { AdminRoute } from "./components/ProtectedRoute";
 import { AdminPage } from "./components/pages/Adminpage/AdminPage";
+import { ProductDetailPage } from "./components/pages/CatalogPage/ProductDetailPage";
 
 function App() {
   return (
@@ -18,6 +19,7 @@ function App() {
           <Route path="/admin" element={<AdminRoute requireAdmin>
             <AdminPage/>
           </AdminRoute>} />
+          <Route path="/produto/:id" element={<ProductDetailPage  />} />
         </Routes>
       </BrowserRouter>
     </AuthProvider>

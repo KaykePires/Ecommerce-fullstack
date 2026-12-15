@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import type { ProductResponse } from "../../../types/Product";
 
 const formatBRL = (value: number | string) =>
@@ -44,7 +45,10 @@ export function ProductCard({
   return (
     <article className="group flex flex-col overflow-hidden rounded-xl border border-[#DFE7F6] bg-white transition hover:-translate-y-0.5 hover:border-[#C1D0EE] hover:shadow-[0_10px_28px_rgba(7,11,24,0.06)]">
       {/* Área visual do produto */}
-      <div className="relative h-44 w-full overflow-hidden bg-[#070B18]">
+      <Link
+        to={`/produto/${product.id}`}
+        className="relative block h-44 w-full overflow-hidden bg-[#070B18]"
+      >
         {cardImage ? (
           <img
             src={cardImage}
@@ -83,7 +87,7 @@ export function ProductCard({
             {product.badge}
           </span>
         )}
-      </div>
+      </Link>
 
       {/* Conteúdo */}
       <div className="flex flex-1 flex-col justify-between gap-4 p-4">
@@ -119,7 +123,12 @@ export function ProductCard({
           </div>
 
           <h3 className="line-clamp-1 text-base font-bold leading-snug text-[#070B18]">
-            {product.name}
+            <Link
+              to={`/produto/${product.id}`}
+              className="transition-colors hover:text-[#2563EB]"
+            >
+              {product.name}
+            </Link>
           </h3>
 
           {product.description && (
