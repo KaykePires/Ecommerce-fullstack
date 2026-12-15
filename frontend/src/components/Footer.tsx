@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { BrandLogo } from "./BrandLogo";
 
 export function Footer() {
   return (
@@ -6,16 +6,7 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-5 py-12 xl:px-0">
         <div className="flex flex-col justify-between gap-10 lg:flex-row">
           <div className="space-y-3">
-            <Link to="/" className="flex items-center gap-2.5">
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#2563EB]">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="#FFFFFF">
-                  <path d="M13 2 4.5 13.5h6L9 22l10.5-12h-6L13 2Z" />
-                </svg>
-              </span>
-              <span className="text-base font-bold tracking-tight text-[#070B18]">
-                Cobalt Pulse
-              </span>
-            </Link>
+            <BrandLogo />
             <p className="text-sm text-[#475569]">
               Periféricos CNC em alumínio e áudio de mesa.
             </p>

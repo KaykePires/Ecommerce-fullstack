@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { LogOut, Search, Shield, ShoppingBag, User } from "lucide-react";
 import { useAuth } from "../contexts/AuthContext";
+import { BrandLogo } from "./BrandLogo";
 
 interface HeaderProps {
   search: string;
@@ -17,16 +18,7 @@ export function Header({ search, onSearchChange, cartCount }: HeaderProps) {
       <div className="mx-auto flex h-17 max-w-7xl items-center justify-between gap-4 px-5 xl:px-0">
         {/* Marca + Navegação */}
         <div className="flex items-center gap-8">
-          <Link to="/" className="flex items-center gap-2.5">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#2563EB]">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="#FFFFFF">
-                <path d="M13 2 4.5 13.5h6L9 22l10.5-12h-6L13 2Z" />
-              </svg>
-            </span>
-            <span className="text-base font-bold tracking-tight text-[#070B18]">
-              Cobalt Pulse
-            </span>
-          </Link>
+          <BrandLogo />
 
           <nav className="hidden items-center gap-6 text-sm md:flex">
             <Link to="/" className="font-semibold text-[#2563EB]">

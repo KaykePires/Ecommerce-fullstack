@@ -63,15 +63,12 @@ export function ProductCard({
             </div>
 
             <div className="flex items-center justify-center">
-              <span className="flex h-12 w-12 items-center justify-center rounded-xl border border-[#1E2B4A] bg-[#0E1528] text-[#2563EB] transition group-hover:scale-105 group-hover:border-[#2563EB]">
-                <svg
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="currentColor"
-                >
-                  <path d="M13 2 4.5 13.5h6L9 22l10.5-12h-6L13 2Z" />
-                </svg>
+              <span className="flex h-12 w-12 items-center justify-center rounded-xl border border-[#1E2B4A] bg-[#0E1528] transition group-hover:scale-105 group-hover:border-[#2563EB]">
+                <img
+                  src="/images/Bolt%20Vector.svg"
+                  alt="Cobalt Pulse"
+                  className="h-6 w-6 object-contain brightness-0 invert"
+                />
               </span>
             </div>
 

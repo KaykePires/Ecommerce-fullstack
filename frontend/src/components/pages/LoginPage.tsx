@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../../contexts/AuthContext";
+import { BrandLogo } from "../BrandLogo";
 
 export function Login() {
   const [email, setEmail] = useState("");
@@ -23,16 +24,7 @@ export function Login() {
     <div className="flex min-h-screen w-full flex-col justify-between bg-white font-sans text-[#070B18]">
       {/* Topo */}
       <header className="flex h-16 w-full items-center justify-between border-b border-[#DFE7F6] px-5 sm:px-16">
-        <div className="flex items-center gap-2.5">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#2563EB]">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="#FFFFFF">
-              <path d="M13 2 4.5 13.5h6L9 22l10.5-12h-6L13 2Z" />
-            </svg>
-          </span>
-          <span className="text-lg font-bold tracking-tight text-[#070B18]">
-            Cobalt Pulse
-          </span>
-        </div>
+        <BrandLogo size="lg" />
 
         <Link
           to="/"
