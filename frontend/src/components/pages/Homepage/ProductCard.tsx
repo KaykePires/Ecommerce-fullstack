@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { ProductResponse } from "../types/Product";
+import type { ProductResponse } from "../../../types/Product";
 
 const formatBRL = (value: number | string) =>
   Number(value || 0).toLocaleString("pt-BR", {

@@ -1,5 +1,5 @@
 import { Search } from "lucide-react";
-import type { ProductResponse } from "../types/Product";
+import type { ProductResponse } from "../../../types/Product";
 import { ProductCard } from "./ProductCard";
 
 interface CatalogSectionProps {

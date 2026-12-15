@@ -1,4 +1,4 @@
-import type { ProductResponse } from "../types/Product";
+import type { ProductResponse } from "../../../types/Product";
 
 interface CategoryStripProps {
   products: ProductResponse[];

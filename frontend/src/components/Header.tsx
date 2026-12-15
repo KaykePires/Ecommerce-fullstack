@@ -62,10 +62,10 @@ export function Header({ search, onSearchChange, cartCount }: HeaderProps) {
             <div className="flex items-center gap-2">
               <div className="hidden items-center gap-2 rounded-md border border-[#DFE7F6] bg-[#F8FAFF] px-2.5 py-1.5 sm:flex">
                 {isAdmin && (
-                  <span className="inline-flex items-center gap-1 rounded bg-[#EEF3FF] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[#2563EB]">
+                  <Link to={"/admin"} className="inline-flex items-center gap-1 rounded bg-[#EEF3FF] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[#2563EB]">
                     <Shield className="h-2.5 w-2.5" />
                     ADMIN
-                  </span>
+                  </Link>
                 )}
                 <span className="max-w-30 truncate text-xs font-medium text-[#070B18]">
                   {displayName}

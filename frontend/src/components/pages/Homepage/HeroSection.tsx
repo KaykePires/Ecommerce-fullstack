@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import type { ProductResponse } from "../types/Product";
+import type { ProductResponse } from "../../../types/Product";
 
 interface HeroSectionProps {
   featuredProduct?: ProductResponse;

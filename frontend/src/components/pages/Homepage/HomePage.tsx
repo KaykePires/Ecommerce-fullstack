@@ -1,13 +1,13 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import type { ProductResponse } from "../../types/Product";
-import { getAllProducts } from "../../services/productService";
-import { AnnouncementBar } from "../AnnouncementBar";
-import { Header } from "../Header";
-import { HeroSection } from "../HeroSection";
-import { CategoryStrip } from "../CategoryStrip";
-import { CatalogSection } from "../CatalogSection";
-import { EngineeringBand } from "../EngineeringBand";
-import { Footer } from "../Footer";
+import type { ProductResponse } from "../../../types/Product";
+import { getAllProducts } from "../../../services/productService";
+import { AnnouncementBar } from "./AnnouncementBar";
+import { Header } from "../../Header";
+import { HeroSection } from "./HeroSection";
+import { CategoryStrip } from "./CategoryStrip";
+import { CatalogSection } from "./CatalogSection";
+import { EngineeringBand } from "./EngineeringBand";
+import { Footer } from "../../Footer";
 
 export function Home() {
   const [products, setProducts] = useState<ProductResponse[]>([]);
