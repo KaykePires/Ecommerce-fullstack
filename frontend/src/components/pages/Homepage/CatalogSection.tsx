@@ -1,5 +1,6 @@
 import { Search } from "lucide-react";
 import type { ProductResponse } from "../../../types/Product";
+import type { ProductVariantResponse } from "../../../types/ProductVariant";
 import { ProductCard } from "./ProductCard";
 
 interface CatalogSectionProps {
@@ -12,7 +13,10 @@ interface CatalogSectionProps {
   loading: boolean;
   error: string;
   onRetry: () => void;
-  onAddToCart: (product: ProductResponse) => void;
+  onAddToCart: (
+    product: ProductResponse,
+    variant?: ProductVariantResponse
+  ) => void;
 }
 
 export function CatalogSection({

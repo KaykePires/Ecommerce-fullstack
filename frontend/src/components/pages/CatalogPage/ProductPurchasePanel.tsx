@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { ShoppingBag } from "lucide-react";
+import { useCart } from "../../../contexts/CartContext";
 import type { ProductResponse } from "../../../types/Product";
 import type { ProductVariantResponse } from "../../../types/ProductVariant";
 
@@ -50,6 +51,8 @@ export function ProductPurchasePanel({
   onSelectVariant,
   onAddToCart,
 }: ProductPurchasePanelProps) {
+  const { addToCart } = useCart();
+
   const selectedVariant = variants[selectedVariantIndex] ?? variants[0];
   const isOutOfStock = selectedVariant ? selectedVariant.quantity === 0 : false;
   const pixPrice = product.value * 0.95;
@@ -195,12 +198,15 @@ export function ProductPurchasePanel({
       <div className="space-y-2.5">
         <button
           type="button"
-          onClick={onAddToCart}
+          onClick={() => {
+            addToCart(product, selectedVariant);
+            onAddToCart?.();
+          }}
           disabled={isOutOfStock}
           className="flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#2563EB] px-5 text-sm font-semibold text-white shadow-[0_4px_14px_rgba(37,99,235,0.28)] transition-[background-color,transform] duration-150 hover:bg-[#1D4ED8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]/40 active:scale-[0.98] disabled:cursor-not-allowed disabled:bg-[#94A3B8] disabled:shadow-none"
         >
           <ShoppingBag className="h-4 w-4" />
-          {isOutOfStock ? "Acabamento esgotado" : "Adicionar à sacola"}
+          {isOutOfStock ? "Acabamento esgotado" : "Adicionar ao carrinho"}
         </button>
 
         <Link

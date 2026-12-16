@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { ProductResponse } from "../../../types/Product";
 import { getAllProducts } from "../../../services/productService";
+import { useCart } from "../../../contexts/CartContext";
 import { AnnouncementBar } from "./AnnouncementBar";
 import { Header } from "../../Header";
 import { HeroSection } from "./HeroSection";
@@ -15,7 +16,7 @@ export function Home() {
   const [error, setError] = useState("");
   const [search, setSearch] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("Todos");
-  const [cartCount, setCartCount] = useState(0);
+  const { addToCart, totalItems } = useCart();
 
   const handleRetry = useCallback(async () => {
     setLoading(true);
@@ -81,17 +82,13 @@ export function Home() {
     });
   }, [products, search, selectedCategory]);
 
-  function handleAddToCart() {
-    setCartCount((prev) => prev + 1);
-  }
-
   return (
     <div className="min-h-screen w-full bg-[#F8FAFF] font-sans text-[#070B18]">
       <AnnouncementBar />
       <Header
         search={search}
         onSearchChange={setSearch}
-        cartCount={cartCount}
+        cartCount={totalItems}
       />
 
       <main>
@@ -116,7 +113,7 @@ export function Home() {
           loading={loading}
           error={error}
           onRetry={handleRetry}
-          onAddToCart={handleAddToCart}
+          onAddToCart={addToCart}
         />
 
         <EngineeringBand />

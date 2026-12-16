@@ -11,7 +11,7 @@ import { ProductDetailError, ProductDetailSkeleton,} from "./ProductDetailStates
 
 
 export function ProductDetailPage (){
-    const [product, setProduct]=  useState<ProductResponse | null>(null);
+    const [product, setProduct] =  useState<ProductResponse | null>(null);
     const [selectedVariantIndex, setSelectedVariantIndex] = useState(0);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");

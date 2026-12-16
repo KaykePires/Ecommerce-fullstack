@@ -45,7 +45,7 @@ export function ProductGallery({
   return (
     <div className="space-y-4 lg:col-span-7">
       {/* Palco principal da imagem */}
-      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-[#DFE7F6] bg-[#070B18] shadow-[0_12px_36px_rgba(7,11,24,0.06)]">
+      <div className="relative aspect-4/3 w-full overflow-hidden rounded-2xl border border-[#DFE7F6] bg-[#070B18] shadow-[0_12px_36px_rgba(7,11,24,0.06)]">
         {selectedVariant?.imageURL ? (
           <img
             src={selectedVariant.imageURL}
@@ -104,7 +104,7 @@ export function ProductGallery({
                     : "border-[#DFE7F6] hover:border-[#C1D0EE]"
                 }`}
               >
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#070B18]">
+                <div className="relative aspect-16/10 w-full overflow-hidden bg-[#070B18]">
                   {variant.imageURL ? (
                     <img
                       src={variant.imageURL}

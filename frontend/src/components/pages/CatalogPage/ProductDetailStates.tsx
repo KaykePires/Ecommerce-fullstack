@@ -10,7 +10,7 @@ export function ProductDetailSkeleton() {
       <main className="mx-auto max-w-7xl px-5 py-10 xl:px-0">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           <div className="space-y-4 lg:col-span-7">
-            <div className="aspect-[4/3] w-full animate-pulse rounded-2xl bg-[#EEF3FF]" />
+            <div className="aspect-4/3 w-full animate-pulse rounded-2xl bg-[#EEF3FF]" />
             <div className="grid grid-cols-3 gap-3">
               <div className="h-20 animate-pulse rounded-xl bg-white ring-1 ring-[#DFE7F6]" />
               <div className="h-20 animate-pulse rounded-xl bg-white ring-1 ring-[#DFE7F6]" />

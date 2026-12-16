@@ -7,6 +7,7 @@ export function AdminPage() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
     const [editingId, setEditingId] = useState<number | null>(null);
+    const [imageURL, setImageURL] = useState("");
     const [name, setName] = useState("");
     const [description, setDescription] = useState("");
     const [category, setCategory] = useState("");

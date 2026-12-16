@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import type { ProductResponse } from "../../../types/Product";
+import type { ProductVariantResponse } from "../../../types/ProductVariant";
 
 const formatBRL = (value: number | string) =>
   Number(value || 0).toLocaleString("pt-BR", {
@@ -25,7 +26,10 @@ function getFinishColor(finish: string): string {
 interface ProductCardProps {
   product: ProductResponse;
   imageURL?: string;
-  onAddToCart?: (product: ProductResponse) => void;
+  onAddToCart?: (
+    product: ProductResponse,
+    variant?: ProductVariantResponse
+  ) => void;
 }
 
 export function ProductCard({
@@ -150,10 +154,10 @@ export function ProductCard({
 
           <button
             type="button"
-            onClick={() => onAddToCart?.(product)}
+            onClick={() => onAddToCart?.(product, activeVariant)}
             className="h-8 cursor-pointer rounded-md border border-[#DFE7F6] bg-[#EEF3FF] px-3 text-xs font-semibold text-[#2563EB] transition hover:border-[#2563EB] hover:bg-[#2563EB] hover:text-white active:scale-[0.98]"
           >
-            + Sacola
+            + Carrinho
           </button>
         </div>
       </div>

@@ -45,7 +45,7 @@ export function Header({ search, onSearchChange, cartCount }: HeaderProps) {
           </nav>
         </div>
 
-        {/* Busca + Sessão + Sacola */}
+        {/* Busca + Sessão + Carrinho */}
         <div className="flex items-center gap-2.5">
           <div className="hidden h-9 w-60 items-center gap-2 rounded-md border border-[#DFE7F6] bg-[#F8FAFF] px-3 focus-within:border-[#2563EB] focus-within:bg-white sm:flex">
             <Search className="h-3.5 w-3.5 shrink-0 text-[#64748B]" />
@@ -92,16 +92,16 @@ export function Header({ search, onSearchChange, cartCount }: HeaderProps) {
             </Link>
           )}
 
-          <a
-            href="#catalogo"
+          <Link
+            to="/carrinho"
             className="flex h-9 items-center gap-2 rounded-md bg-[#070B18] px-3 text-xs font-semibold text-[#F8FAFC] transition hover:bg-[#15203B]"
           >
             <ShoppingBag className="h-3.5 w-3.5" />
-            <span className="hidden sm:inline">Sacola</span>
-            <span className="flex h-5 min-w-5 items-center justify-center rounded bg-[#2563EB] px-1 font-mono text-[10.5px] text-white">
+            <span className="hidden sm:inline">Carrinho</span>
+            <span className="flex h-5 min-w-5 items-center justify-center rounded bg-[#2563EB] px-1 font-mono text-[10.5px] tabular-nums text-white">
               {cartCount}
             </span>
-          </a>
+          </Link>
         </div>
       </div>
     </header>
