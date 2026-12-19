@@ -15,7 +15,6 @@ O projeto cobre o ciclo completo de uma loja moderna: autenticação stateless c
 
 ## 📑 Índice
 
-- [Preview](#-preview)
 - [Funcionalidades](#-funcionalidades)
 - [Tecnologias Utilizadas](#️-tecnologias-utilizadas)
 - [Estrutura do Projeto](#-estrutura-do-projeto)
@@ -25,7 +24,6 @@ O projeto cobre o ciclo completo de uma loja moderna: autenticação stateless c
 - [Como Rodar Localmente](#-como-rodar-localmente)
 - [Testes](#-testes)
 - [Roadmap](#-roadmap)
-- [Autor](#-autor)
 
 ---
 
