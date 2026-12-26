@@ -124,6 +124,16 @@ O banco **Oracle** utiliza 3 tabelas principais com integridade referencial e va
 <summary>📄 Ver script SQL de criação das tabelas (Oracle)</summary>
 
 ```sql
+CREATE TABLE USERS (
+    ID NUMBER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    NAME VARCHAR2(100) NOT NULL,
+    EMAIL VARCHAR2(120) NOT NULL UNIQUE,
+    PASSWORD_HASH VARCHAR2(255) NOT NULL,
+    ROLE VARCHAR2(20) DEFAULT 'ROLE_USER' NOT NULL,
+    CREATED_AT TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    CHECK (ROLE IN ('ROLE_USER', 'ROLE_ADMIN'))
+);
+
 CREATE TABLE PRODUCT (
     PRODUCT_ID NUMBER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     NAME VARCHAR2(75) NOT NULL,
@@ -269,7 +279,7 @@ npx tsc -b --noEmit
 - [x] Página de detalhes do produto (`/produto/:id`)
 - [x] Painel administrativo protegido (`/admin`) com CRUD completo
 - [x] Carrinho de compras com Context API (`/carrinho`)
-- [x] Testes unitários iniciais com JUnit 5 + Mockito (`ProductServiceTest`)
+- [ ] Testes unitários iniciais com JUnit 5 + Mockito (`ProductServiceTest`)
 - [ ] Cadastro e edição de variantes/imagens diretamente pelo painel `/admin`
 - [ ] Persistência do carrinho no `localStorage` e fluxo de finalização de pedido (`ORDERS`)
 - [ ] Ampliação da cobertura de testes unitários e de segurança (`MockMvc`)
